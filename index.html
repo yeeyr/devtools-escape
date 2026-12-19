@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>여백빌딩</title>
+<meta name="description" content="F12를 눌러야 나갈 수 있는 건물. 개발자도구 방탈출.">
+<link rel="icon" id="파비콘" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+<!--
+  관리인 근무 수칙 (2004년판)
+  1. 손님이 오면 불을 켠다
+  2. 손님이 안 와도 불을 켠다
+  3. 문은 바깥에서만 열린다. 안에서 나가려면 관리 통로로.
+  관리 통로 위치: 키보드 맨 윗줄, 오른쪽에서 몇 번째쯤. F로 시작함.
+-->
+</head>
+<body>
+<div id="휴대폰안내" class="mobile-note" hidden>
+  <p><b>PC용 게임이야.</b> 이 건물은 브라우저 개발자도구(F12)로만 빠져나갈 수 있어서, 휴대폰에선 구경만 할 수 있어.</p>
+  <button type="button" id="휴대폰안내닫기">그래도 구경하기</button>
+</div>
+
+<header class="top">
+  <div class="sign">
+    <span class="sign-name">여백빌딩</span>
+    <span class="sign-sub">YEOBAEK BLDG. · since 2004</span>
+  </div>
+  <div class="floor-led" aria-label="현재 층"><span id="층표시">1F</span></div>
+  <div class="notice">
+    <span class="notice-label">서비스 종료까지</span>
+    <span id="남은시간" class="countdown">--:--:--</span>
+  </div>
+</header>
+
+<nav class="directory" aria-label="층별 안내">
+  <span class="directory-title">층별 안내</span>
+  <ol id="안내판"></ol>
+</nav>
+
+<main id="방" class="room" aria-live="polite"></main>
+
+<section class="door" id="문패널" aria-label="문">
+  <form id="문폼" autocomplete="off">
+    <label for="문입력" id="문안내">문이 잠겨 있다.</label>
+    <div class="door-row">
+      <input id="문입력" name="답" type="text" spellcheck="false" placeholder="여기에 입력">
+      <button type="submit" class="btn btn-main">열기</button>
+      <button type="button" class="btn" id="힌트버튼">힌트</button>
+    </div>
+    <p id="문반응" class="door-reply" role="status"></p>
+  </form>
+</section>
+
+<footer class="foot">
+  <span id="관리인동행" hidden>백 씨가 같이 있음</span>
+  <span class="foot-left">여백빌딩 관리사무소 · 관리 통로는 <kbd>F12</kbd></span>
+  <button type="button" class="link-btn" id="처음부터">처음부터 다시</button>
+</footer>
+
+<dialog id="힌트창" class="hint-dialog">
+  <h2 id="힌트제목">힌트</h2>
+  <ol id="힌트목록" class="hint-list"></ol>
+  <div class="hint-actions">
+    <button type="button" class="btn" id="다음힌트">다음 힌트 보기</button>
+    <button type="button" class="btn" id="조각힌트">이 방 조각 위치</button>
+    <button type="button" class="btn btn-main" id="힌트닫기">닫기</button>
+  </div>
+  <p class="hint-foot">세 번째 힌트는 답이야. 조각은 안 모아도 나갈 순 있어.</p>
+</dialog>
+
+<script src="assets/lock.js"></script>
+<script src="assets/rooms.js"></script>
+<script src="assets/building.js"></script>
+</body>
+</html>
