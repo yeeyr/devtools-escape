@@ -249,7 +249,6 @@ kbd {
 }
 .foot-left { flex: 1; }
 #관리인동행 { color: var(--amber); }
-#관리인동행::before { content: "● "; }
 
 /* ── 힌트 ───────────────────── */
 .hint-dialog {
